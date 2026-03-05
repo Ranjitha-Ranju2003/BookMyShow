@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Tickets, Plays, Sports, Events & Cinemas nearby - BookMyShow</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/js/all.min.js"
+        integrity="sha512-gBYquPLlR76UWqCwD06/xwal4so02RjIR0oyG1TIhSGwmBTRrIkQbaPehPF8iwuY9jFikDHMGEelt0DtY7jtvQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <style type="text/css">
+        :root {
+            --primary-red: #EB4E62;
+            --bg-light: #f5f5f5;
+            --text-gray: #666B6F;
+            --footer-bg: #333338;
+            --max-width: 1325px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 100%;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow-x: hidden;
+            background-color: #fff;
+        }
+
+        /* Navigation Styles */
+        .firstnav {
+            width: 100%;
+            max-width: var(--max-width);
+            height: 80px;
+            margin: 0 auto;
+            background-color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .BMSlogo_Search {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+
+        .BMSlogo1 {
+            height: 40px;
+            width: auto;
+        }
+
+        .BMSsearch {
+            margin: 0 20px;
+            border: 1px solid #dcd8d8;
+            height: 35px;
+            flex: 1;
+            max-width: 600px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            border-radius: 4px;
+        }
+
+        .search {
+            width: 100%;
+            height: 25px;
+            border: none;
+            outline: none;
+            margin-left: 10px;
+        }
+
+        .BMSsigin {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .city {
+            font-size: 14px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .BMSsigin button {
+            height: 32px;
+            width: 75px;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-red);
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .secondnav {
+            width: 100%;
+            background-color: var(--bg-light);
+            padding: 10px 0;
+        }
+
+        .secondnav_container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+        }
+
+        .leftdiv a,
+        .rightdiv a {
+            margin: 0 10px;
+            font-size: 14px;
+            text-decoration: none;
+            color: #333;
+        }
+
+        /* Hero Section */
+        .scrolling_images {
+            background-color: #EBEBEB;
+            padding: 10px 0;
+            overflow: hidden;
+        }
+
+        .scrollimg {
+            display: flex;
+            gap: 10px;
+            padding: 0 10px;
+        }
+
+        .scrollimg1 {
+            flex: 0 0 auto;
+            width: 100%;
+            max-width: 1240px;
+        }
+
+        .img1 {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Movie Sections */
+        .display-movies {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .Recommend {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .Recommend h1 {
+            font-size: 24px;
+        }
+
+        .seelist {
+            color: #DC3558;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .movie-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: flex-start;
+        }
+
+        .movie-sub-list {
+            width: calc(20% - 16px);
+            min-width: 160px;
+        }
+
+        .movie-sub-list a {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .img2 {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 2/3;
+            border-radius: 10px;
+            object-fit: fill;
+        }
+
+        .movie-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0 5px;
+            color: #333;
+        }
+
+        .movie-type {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+
+        /* Stream Banner */
+        .BMSStream {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .stream_img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* Live Events */
+        .BestLiveEvents {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .BestLiveEvents div {
+            width: calc(20% - 16px);
+            min-width: 160px;
+        }
+
+        .img3 {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+        }
+
+        /* Premieres */
+        .display_Premieres {
+            padding: 40px 0;
+            background-color: #2B3148;
+            color: white;
+        }
+
+        .Premieres_heading {
+            max-width: var(--max-width);
+            margin: 0 auto 30px;
+            padding: 0 20px;
+        }
+
+        .u_tube_section1 {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .u_tube_logo {
+            height: 40px;
+        }
+
+        .Premieres_list {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .Premieres_name {
+            color: white;
+            font-weight: bold;
+            margin: 10px 0 5px;
+        }
+
+        .Premieres_type {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: #7F7F7F;
+            padding: 40px 20px;
+            width: 100%;
+        }
+
+        .foot1 {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #444;
+            padding-bottom: 20px;
+        }
+
+        .sub_foot1 {
+            display: flex;
+            align-items: center;
+            color: white;
+            gap: 15px;
+        }
+
+        .home {
+            height: 30px;
+        }
+
+        .sub_foot2 button {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .foot2 {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .foot2 img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .foot3 {
+            max-width: var(--max-width);
+            margin: 0 auto;
+        }
+
+        .foot3_Caps {
+            color: #aaa;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            font-size: 12px;
+        }
+
+        .foot3_small {
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        .foot3_small a {
+            color: #7F7F7F;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        .foot3_small a:hover {
+            color: white;
+        }
+
+        .foot4 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .line {
+            height: 1px;
+            background: #444;
+            flex: 1;
+        }
+
+        .foot4 img {
+            height: 35px;
+        }
+
+        .foot6 {
+            text-align: center;
+            font-size: 11px;
+            max-width: 800px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+
+            .movie-sub-list,
+            .BestLiveEvents div {
+                width: calc(33.33% - 14px);
+            }
+
+            .secondnav_container {
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .firstnav {
+                height: auto;
+                padding: 10px;
+                flex-wrap: wrap;
+            }
+
+            .BMSlogo_Search {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+
+            .BMSsearch {
+                margin: 0;
+                width: 100%;
+            }
+
+            .BMSsigin {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .movie-sub-list,
+            .BestLiveEvents div {
+                width: calc(50% - 10px);
+            }
+
+            .foot1 {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .sub_foot1 {
+                flex-direction: column;
+            }
+
+            .Recommend h1 {
+                font-size: 18px;
+            }
+
+            .foot4 {
+                flex-direction: column;
+            }
+
+            .line {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .movie-sub-list,
+            .BestLiveEvents div {
+                width: 100%;
+            }
+
+            .secondnav_container {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="firstnav">
+        <div class="BMSlogo_Search">
+            <img src="images/bookmyshow_logo.png" class="BMSlogo1" alt="BookMyShow">
+            <div class="BMSsearch">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="Search for Movie Tickets, Plays, Sports, Events & Cinemas"
+                    class="search">
+            </div>
+        </div>
+        <div class="BMSsigin">
+            <select name="city" class="city">
+                <option value="Banglore">Banglore</option>
+                <option value="Tumkuru">Tumkuru</option>
+            </select>
+            <button>Sign in</button>
+            <a href="#">
+                <i class="fa-solid fa-bars" style="color: black;"></i>
+            </a>
+        </div>
+    </nav>
+    <nav class="secondnav">
+        <div class="secondnav_container">
+            <div class="leftdiv">
+                <a href="#">Movie</a>
+                <a href="#">Stream</a>
+                <a href="#">Events</a>
+                <a href="#">Plays</a>
+                <a href="#">Sports</a>
+                <a href="#">Activities</a>
+            </div>
+            <div class="rightdiv">
+                <a href="#">ListYourShow</a>
+                <a href="#">Corporates</a>
+                <a href="#">Offer</a>
+                <a href="#">Gift Cards</a>
+            </div>
+        </div>
+    </nav>
+    <section class="scrolling_images">
+        <marquee behavior="scroll" direction="">
+            <div class="scrollimg">
+                <div class="scrollimg1">
+                    <a href="#"> <img src="images/Marquee/MarqueImg1.avif" class="img1"> </a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg2.avif" class="img1"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg3.avif" class="img1"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg4.avif" class="img1"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"> <img src="images/Marquee/MarqueImg1.avif" class="img1" alt="Marquee Image 1"> </a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg2.avif" class="img1" alt="Marquee Image 2"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg3.avif" class="img1" alt="Marquee Image 3"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg4.avif" class="img1" alt="Marquee Image 4"></a>
+                </div>
+                <div class="scrollimg1">
+                    <a href="#"><img src="images/Marquee/MarqueImg5.avif" class="img1" alt="Marquee Image 5"></a>
+                </div>
+            </div>
+        </marquee>
+    </section>
+    <section class="display-movies">
+        <div class="Recommend">
+            <h1>Recommended Movies</h1>
+            <a href="#" class="seelist">See List ></a>
+        </div>
+        <div class="movie-list">
+            <div class="movie-sub-list">
+                <a href="https://in.bookmyshow.com/movies/bengaluru/thaai-kizhavi/ET00488859">
+                    <img src="images/Movies/movie1.avif" class="img2" alt="Thaai Kizhavi">
+                    <p class="movie-name">Thaai Kizhavi</p>
+                    <p class="movie-type">Comedy/Drama</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Movies/movie2.avif" class="img2" alt="The Kerala Story 2">
+                    <p class="movie-name">The Kerala Story 2</p>
+                    <p class="movie-type">Drama/Social</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Movies/movie3.avif" class="img2" alt="Hoppers">
+                    <p class="movie-name">Hoppers</p>
+                    <p class="movie-type">Adventure/Animation/Comedy</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Movies/movie4.avif" class="img2" alt="The Bride">
+                    <p class="movie-name">The Bride</p>
+                    <p class="movie-type">Drama/Horror/Romantic</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Movies/movie5.avif" class="img2" alt="Hayagrriva">
+                    <p class="movie-name">Hayagrriva</p>
+                    <p class="movie-type">Crime/Mystery/Thriller</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="BMSStream">
+        <a href="#"><img src="images/The Best Of Live Events/stream.avif" class="stream_img" alt="Stream Banner"> </a>
+    </section>
+    </section>
+    <section class="BMSStream">
+        <h1>The Best Of Live Events</h1>
+        <div class="BestLiveEvents">
+            <div>
+                <a href="#">
+                    <img src="images/The Best Of Live Events/img1.avif" class="img3" alt="Event 1">
+                </a>
+            </div>
+            <div>
+                <a href="#">
+                    <img src="images/The Best Of Live Events/img2.avif" class="img3" alt="Event 2">
+                </a>
+            </div>
+            <div>
+                <a href="#">
+                    <img src="images/The Best Of Live Events/img3.avif" class="img3" alt="Event 3">
+                </a>
+            </div>
+            <div>
+                <a href="#">
+                    <img src="images/The Best Of Live Events/img4.avif" class="img3" alt="Event 4">
+                </a>
+            </div>
+            <div>
+                <a href="#">
+                    <img src="images/The Best Of Live Events/img5.avif" class="img3" alt="Event 5">
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="display_Premieres">
+        <div class="Premieres_heading">
+            <div class="u_tube_section1">
+                <div>
+                    <img src="images/Premieres/u_tube_logo.png" class="u_tube_logo" alt="YouTube Logo">
+                </div>
+                <div>
+                    <h1>PREMIERES</h1>
+                    <h3>Watch new movies at home, every Friday</h3>
+                </div>
+            </div>
+
+            <div>
+                <h1 class="u_tube_section2"> Premieres</h1>
+                <h3 class="u_tube_section3">Brand new releases every Friday</h3>
+            </div>
+        </div>
+
+
+
+        <div class="Premieres_list">
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Premieres/img1.avif" class="img2" alt="Film 1">
+                    <p class="Premieres_name"> Four Letters of Love </p>
+                    <p class="Premieres_type">English</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Premieres/img2.avif" class="img2" alt="Film 2">
+                    <p class="Premieres_name"> Piranha 3DD </p>
+                    <p class="Premieres_type">English</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Premieres/img3.avif" class="img2" alt="Film 3">
+                    <p class="Premieres_name"> Piranha 3DD </p>
+                    <p class="Premieres_type">English</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Premieres/img4.avif" class="img2" alt="Film 4">
+                    <p class="Premieres_name"> The Bone Temple </p>
+                    <p class="Premieres_type">English</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Premieres/img5.avif" class="img2" alt="Film 5">
+                    <p class="Premieres_name"> REDUX REDUX </p>
+                    <p class="Premieres_type">English</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <section class="display-movies">
+        <div class="Recommend">
+            <h1> Your Music Studio</h1>
+            <a href="#" class="seelist"> See List ></a>
+        </div>
+        <div class="movie-list">
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Music/img1.avif" class="img2" alt="Music 1">
+                    <p class="movie-name">UN40:Music & Beyond</p>
+                    <p class="movie-type">Concerts</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Music/img2.avif" class="img2" alt="Music 2">
+                    <p class="movie-name"> Yatra with Aanchal </p>
+                    <p class="movie-type">Concerts</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Music/img3.avif" class="img2" alt="Music 3">
+                    <p class="movie-name"> Sanam India Tour </p>
+                    <p class="movie-type">Concerts</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Music/img4.avif" class="img2" alt="Music 4">
+                    <p class="movie-name"> Vanakkam Vanakkam </p>
+                    <p class="movie-type">Concerts</p>
+                </a>
+            </div>
+            <div class="movie-sub-list">
+                <a href="#">
+                    <img src="images/Music/img5.avif" class="img2" alt="Music 5">
+                    <p class="movie-name"> Sunburn Holi Ft. KSHMR</p>
+                    <p class="movie-type">Concerts</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <br><br><br>
+    <footer>
+        <div class="foot1">
+            <div class="sub_foot1">
+                <img src="images/footer/list_ur_show_home.png" class="home" alt="Home">
+                <div class="list_ur_show_text">
+                    <b>List your Show</b> &nbsp;&nbsp; Got a show, event, activity or a great experience? Partner with
+                    us & get listed on BookMyShow
+                </div>
+            </div>
+            <div class="sub_foot2">
+                <button>Contact Today!</button>
+            </div>
+        </div>
+        <div class="foot2">
+            <a href="#"><img src="images/footer/foot2_img.png" alt="Footer Banner"></a>
+        </div>
+        <div class="foot3">
+            <div class="foot3_Caps">MOVIES NOW SHOWING IN BENGALURU</div>
+            <div class="foot3_small">
+                <a href="#">Coolle</a>| <a href="#">War 2</a> | <a href="#">Su From So</a> | <a href="#">Mahavatar
+                    Narsimha</a> | <a href="#">Coolie: The Powerhouse (Hindi)</a> | <a href="#">Weapons</a> | <a
+                    href="#">Saiyaara</a> | <a href="#">F1 The Movie</a> | <a href="#">Stalin Son of Sardaar 2</a>
+            </div>
+            <div class="foot3_Caps">UPCOMING MOVIES IN BENGALURU</div>
+            <div class="foot3_small">
+                <a href="#">The Case Diary</a> | <a href="#">Taarikh</a> | <a href="#">Relay</a> | <a href="#">Phaphey
+                    Kutthiyan</a> | <a href="#">Bring Her Back</a> | <a href="#">Thalavara</a> | <a href="#">Hacche</a>
+                | <a href="#">Afterburn</a> | <a href="#">Love Matteru</a> | <a href="#">Paradha</a>
+            </div>
+            <div class="foot3_Caps">MOVIES BY GENRE</div>
+            <div class="foot3_small">
+                <a href="#">Drama Movies</a> | <a href="#">Action Movies</a> | <a href="#">Thriller Movies</a> | <a
+                    href="#">Comedy Movies</a> | <a href="#">Romantic Movies</a> | <a href="#">Horror Movies</a> | <a
+                    href="#">Musical Movies</a> | <a href="#">Crime Movies</a> | <a href="#">Adventure Movies</a> | <a
+                    href="#">Anime Movies</a>
+            </div>
+            <div class="foot3_Caps">MOVIES BY LANGUAGE</div>
+            <div class="foot3_small">
+                <a href="#">Movies in Hindi</a> | <a href="#">Movies in English</a> | <a href="#">Movies in Telugu</a> |
+                <a href="#">Movies in Kannada</a> | <a href="#">Movies in Malayalam</a> | <a href="#">Movies in
+                    Konkani</a> | <a href="#">Movies in Portuguese</a> | <a href="#">Movies in Khasi</a> | <a
+                    href="#">Movies in Tulu</a> | <a href="#">Movies in Sindhi</a>
+            </div>
+            <div class="foot3_Caps">SPORTS EVENTS IN BENGALURU</div>
+            <div class="foot3_small">
+                <a href="#">Running Chess Cycling</a> | <a href="#">Badminton</a> | <a href="#">Cricket Walking
+                    Kabaddi</a> | <a href="#">Baseball</a> | <a href="#">Horse Race</a> | <a href="#">Boat Race</a>
+            </div>
+            <div class="foot3_Caps">EVENTS IN TOP CITIES</div>
+            <div class="foot3_small">
+                <a href="#">Events in Mumbai</a> | <a href="#">Events in Delhi-NCR</a> | <a href="#">Events in
+                    Chennai</a> | <a href="#">Events in Bengaluru</a> | <a href="#">Events in Hyderabad</a> | <a
+                    href="#">Events in Pune</a> | <a href="#">Events in Ahmedabad</a> | <a href="#">Events in
+                    Kolkata</a> | <a href="#">Events in Kochi</a>
+            </div>
+            <div class="foot3_Caps">CINEMAS IN TOP CITIES</div>
+            <div class="foot3_small">
+                <a href="#">Cinemas in Mumbai</a> | <a href="#">Cinemas in Delhi-NCR</a> | <a href="#">Cinemas in
+                    Chennai</a> | <a href="#">Cinemas in Bengaluru</a> | <a href="#">Cinemas in Hyderabad</a> | <a
+                    href="#">Cinemas in Pune</a> | <a href="#">Cinemas in Ahmedabad</a> | <a href="#">Cinemas in
+                    Kolkata</a> | <a href="#">Cinemas in Kochi</a>
+            </div>
+            <div class="foot3_Caps">PLAYS IN TOP CITIES</div>
+            <div class="foot3_small">
+                Plays in Mumbai | Plays in Delhi-NCR | Plays in Chennai | Plays in Bengaluru | Plays in Hyderabad |
+                Plays in Pune | Plays in Ahmedabad | Plays in Kolkata | Plays in Kochi
+            </div>
+            <div class="foot3_Caps">COUNTRIES</div>
+            <div class="foot3_small">
+                <a href="#">Indonesia</a> | <a href="#">Singapore</a> | <a href="#">Sri Lanka</a> | <a href="#">West
+                    Indies</a>
+            </div>
+            <div class="foot3_Caps">HELP</div>
+            <div class="foot3_small">
+                <a href="#">About Us</a> | <a href="#">Contact Us</a> | <a href="#">Current Opening</a> | <a
+                    href="#">Press Release</a> | <a href="#">Press Coverage</a> | <a href="#">Sitemap</a> | <a
+                    href="#">FAQs</a> | <a href="#">Terms and Conditions</a> | <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="foot4">
+            <div class="line"></div>
+            <img src="images/footer/dark_BMS_img.png" alt="BMS Logo">
+            <div class="line"></div>
+        </div>
+        <div class="foot5">
+            <center>
+                <img src="images/footer/foot_logo.png" style="max-width: 200px; height: auto;"><br>
+            </center>
+        </div>
+        <div class="foot6">
+            Copyright 2025 © Bigtree Entertainment Pvt. Ltd. All Rights Reserved.<br>
+            The content and images used on this site are copyright protected and copyrights vests with the respective
+            owners.
+            Unauthorized use is prohibited and punishable by law.
+        </div>
+    </footer>
+</body>
+
+</html>
